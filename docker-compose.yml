@@ -4,3 +4,14 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+    ports:
+      - "10190:8465"
+    volumes:
+      - ownfoil_games:/games
+      - ownfoil_data:/app/data
+      - ownfoil_config:/app/config
+
+volumes:
+  ownfoil_games:
+  ownfoil_data:
+  ownfoil_config:
