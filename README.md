@@ -1,10 +1,10 @@
 # Ownfoil for TerraMaster TOS
 
-TOS 应用仓库说明：Ownfoil 的容器化部署与应用中心打包准备。
+Ownfoil  是面向 TerraMaster TOS 的应用说明与部署文档。
 
 ## 应用简介
 
-Ownfoil 是一个可在自有 NAS 上运行的容器应用。
+Ownfoil 是 Nintendo Switch 游戏库管理和自托管商店，提供 Web 配置界面、多用户认证、内容识别及持久化游戏库元数据。
 
 - 上游项目：https://github.com/a1ex4/ownfoil
 - Docker 镜像：a1ex4/ownfoil:2
@@ -22,8 +22,13 @@ Ownfoil 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name ownfoil --restart unless-stopped -e TZ=Asia/Shanghai a1ex4/ownfoil:2
+docker run -d --name ownfoil --restart unless-stopped -e TZ=Asia/Shanghai \
+  -p 10190:8465 \
+  -v ownfoil_games:/games -v ownfoil_data:/app/data -v ownfoil_config:/app/config \
+  a1ex4/ownfoil:2
 ```
+
+官方镜像在容器内监听 8465；TOS 示例将其映射为 10190。`/games` 保存游戏库，`/app/data` 保存标题数据库缓存，`/app/config` 保存应用配置。
 
 如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
 
@@ -39,7 +44,6 @@ docker run -d --name ownfoil --restart unless-stopped -e TZ=Asia/Shanghai a1ex4/
 - 版本：固定版本标签，变更时更新说明。
 - 权限：默认不使用 privileged 和 host network。
 - 许可证：以 Ownfoil 上游项目许可证为准。
-- 本仓库仅包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
 
 ## 相关链接
 
@@ -50,5 +54,5 @@ docker run -d --name ownfoil --restart unless-stopped -e TZ=Asia/Shanghai a1ex4/
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
-- pp-metadata.json：镜像、版本和架构元数据。
+- app-metadata.json：镜像、版本和架构元数据。
 - docker-compose.yml：基础容器启动示例。
